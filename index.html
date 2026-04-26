@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BESTIÁK — Karakteralbum</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0c0a; --page-l:#0a0a0a; --page-r:#f4efe6;
+  --text:#2e1f10; --accent:#7b3416; --accent2:#c8763a;
+  --muted:#8a7060; --border:#c8b89a; --spine:#2a1a0a;
+}
+body.light{
+  --bg:#e8e0d4; --page-l:#2e1f10; --page-r:#faf6ef;
+  --text:#1a0f08; --accent:#7b3416; --accent2:#a04820;
+  --muted:#6a5040; --border:#b8a88a; --spine:#6a3a18;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);min-height:100vh;display:flex;flex-direction:column;align-items:center;font-family:'Cormorant Garamond',Georgia,serif;transition:background .3s}
+.theme-btn{position:fixed;top:16px;right:20px;background:var(--accent2);color:#fff;border:none;border-radius:50%;width:38px;height:38px;font-size:17px;cursor:pointer;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.album-header{text-align:center;padding:32px 24px 20px}
+.album-header h2{font-family:'Cinzel',serif;font-size:clamp(26px,4vw,42px);letter-spacing:6px;font-weight:400;color:var(--accent2)}
+.album-author{font-family:'Cinzel',serif;font-size:clamp(11px,1.4vw,15px);letter-spacing:4px;color:var(--muted);margin-top:8px;font-weight:400}
+.album-sub{font-size:12px;letter-spacing:3px;color:var(--muted);margin-top:4px;font-style:italic}
+.book-wrap{width:100%;max-width:1150px;padding:0 16px}
+.spread{display:flex;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.7);min-height:580px}
+.page{flex:1}
+.page-left{background:var(--page-l);display:flex;align-items:center;justify-content:center;overflow:hidden;border-right:3px solid var(--spine);position:relative}
+.page-left video,.page-left img{width:100%;height:100%;object-fit:contain;max-height:640px;padding:12px;display:block;cursor:pointer}
+.video-pause-hint{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;
+  color:rgba(200,180,154,0.5);pointer-events:none;transition:opacity .4s;
+  white-space:nowrap;
+}
+.page-left.paused .video-pause-hint{color:rgba(200,118,58,0.8)}
+.page-right{background:var(--page-r);display:flex;transition:background .3s}
+.page-content{padding:44px 44px 44px 48px;display:flex;flex-direction:column;gap:16px;width:100%}
+.char-band{font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;color:var(--muted);text-transform:uppercase}
+.char-name{font-family:'Cinzel',serif;font-size:clamp(36px,5vw,62px);font-weight:700;color:var(--accent);letter-spacing:4px;line-height:1}
+.char-role{font-size:15px;font-style:italic;color:var(--muted);letter-spacing:1px;margin-top:-4px}
+.divider{height:1px;background:var(--border);margin:2px 0}
+.body-text{font-size:15.5px;line-height:1.78;color:var(--text)}
+.temp-desc{font-size:14.5px;font-style:italic;color:var(--muted);line-height:1.65}
+.arany{font-size:19px;font-style:italic;color:var(--accent);border-left:3px solid var(--accent);padding-left:18px;line-height:1.6;margin-top:auto}
+.nav-row{display:flex;align-items:center;justify-content:center;gap:24px;padding:28px 0 36px}
+.nav-btn{background:transparent;border:1px solid var(--accent2);color:var(--accent2);font-family:'Cinzel',serif;font-size:13px;letter-spacing:2px;padding:10px 28px;cursor:pointer;transition:all .2s}
+.nav-btn:hover{background:var(--accent2);color:#fff}
+.nav-btn:disabled{opacity:.25;cursor:default}
+.nav-counter{font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;color:var(--muted);min-width:80px;text-align:center}
+@media(max-width:700px){.spread{flex-direction:column}.page-left video,.page-left img{max-height:300px}.page-content{padding:24px 20px}}
+</style>
+</head>
+<body>
+<button class="theme-btn" onclick="document.body.classList.toggle('light')" title="Téma váltó">&#9788;</button>
+<div class="album-header">
+  <h2>BESTI&Aacute;K</h2>
+  <div class="album-author">B&Aacute;NKY ANDR&Aacute;S</div>
+  <p class="album-sub">Karakteralbum &middot; Zooland</p>
+</div>
+<div class="book-wrap">
+
+  <div class="spread" id="spread-0" style="display:flex">
+    <div class="page page-left" id="pl-0">
+      <video autoplay loop muted playsinline>
+        <source src="videos/DISZNÓ.mp4" type="video/mp4">
+      </video>
+      <span class="video-pause-hint">&#9646;&#9646; kattints a megállításhoz</span>
+    </div>
+    <div class="page page-right"><div class="page-content">
+      <div class="char-band">BESTI&Aacute;K &middot; KARAKTERLAP</div>
+      <h1 class="char-name">DISZNÓ</h1>
+      <p class="char-role">Miniszter &middot; A Rendszer Kedvence</p>
+      <div class="divider"></div>
+      <p class="body-text">Csíkos öltönye kicsit szoros, de ez csak a jólét jele. Egyik kezében szivar, a másikban whisky — mindkettő állami forrásból. Arca örök vigyorba merevedett, amely egyformán szól a barátoknak és az ellenségeknek; a különbség csupán a vicsorodás mértéke. Verejtékezik, de ez nem zavartatja: majd feltörli valaki.</p>
+      <p class="temp-desc">Életvidám, amíg az övé minden. Ha nem az övé, azonnal dühbe gurul — de csak az övéi között. A nyilvánosság előtt mindig mosolyog.</p>
+      <div class="divider"></div>
+      <blockquote class="arany">&bdquo;A korrupció csak akkor bűn, ha nem mi vagyunk az állam.&ldquo;</blockquote>
+    </div></div>
+  </div>
+
+  <div class="spread" id="spread-1" style="display:none">
+    <div class="page page-left" id="pl-1">
+      <video autoplay loop muted playsinline>
+        <source src="videos/DENEVÉR.mp4" type="video/mp4">
+      </video>
+      <span class="video-pause-hint">&#9646;&#9646; kattints a megállításhoz</span>
+    </div>
+    <div class="page page-right"><div class="page-content">
+      <div class="char-band">BESTI&Aacute;K &middot; KARAKTERLAP</div>
+      <h1 class="char-name">DENEVÉR</h1>
+      <p class="char-role">Besúgó &middot; Az Árnyék</p>
+      <div class="divider"></div>
+      <p class="body-text">Nappal nem látható — nem azért, mert alszik, hanem mert nem érdemes látni. Éjjel viszont mindenütt ott van: a falak mentén, a folyosókon, a találkozók szélén. Hallott mindent, amit mondtak, és néhányat abból is, amit gondoltak. Jelentései pontosak és személytelenek — az ember neve benne csupán egy kód.</p>
+      <p class="temp-desc">Nem gyűlöl és nem szeret. Megfigyel. A lojalitása nem meggyőződés kérdése — az alkalom kérdése.</p>
+      <div class="divider"></div>
+      <blockquote class="arany">&bdquo;Én csak azt mondom el, amit láttam. Hogy mit csinálnak vele, az nem az én dolgom.&ldquo;</blockquote>
+    </div></div>
+  </div>
+
+</div>
+<div class="nav-row">
+  <button class="nav-btn" id="btn-prev" onclick="navigate(-1)" disabled>&larr; El&#337;z&#337;</button>
+  <span class="nav-counter" id="counter">1 / 2</span>
+  <button class="nav-btn" id="btn-next" onclick="navigate(1)">K&ouml;vetkez&#337; &rarr;</button>
+</div>
+<script>
+let cur=0;const tot=2;
+
+// Click-to-pause/play minden videón
+document.querySelectorAll('.page-left').forEach(function(pl){
+  var vid=pl.querySelector('video');
+  var hint=pl.querySelector('.video-pause-hint');
+  if(!vid)return;
+  vid.addEventListener('click',function(){
+    if(vid.paused){
+      vid.play();
+      pl.classList.remove('paused');
+      hint.textContent='\u258e\u258e kattints a megállításhoz';
+    } else {
+      vid.pause();
+      pl.classList.add('paused');
+      hint.textContent='\u25b6 kattints a lejátszáshoz';
+    }
+  });
+});
+
+function navigate(d){
+  const old=document.getElementById('spread-'+cur);
+  old.style.display='none';
+  const ov=old.querySelector('video');
+  if(ov)ov.pause();
+  // reset pause state on old page
+  const opl=document.getElementById('pl-'+cur);
+  if(opl){
+    opl.classList.remove('paused');
+    const oh=opl.querySelector('.video-pause-hint');
+    if(oh)oh.textContent='\u258e\u258e kattints a megállításhoz';
+  }
+  cur=Math.max(0,Math.min(tot-1,cur+d));
+  const nw=document.getElementById('spread-'+cur);
+  nw.style.display='flex';
+  const nv=nw.querySelector('video');
+  if(nv)nv.play();
+  document.getElementById('counter').textContent=(cur+1)+' / '+tot;
+  document.getElementById('btn-prev').disabled=cur===0;
+  document.getElementById('btn-next').disabled=cur===tot-1;
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'&&cur>0)navigate(-1);
+  if(e.key==='ArrowRight'&&cur<tot-1)navigate(1);
+});
+</script>
+</body>
+</html>
